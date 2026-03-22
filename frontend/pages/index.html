@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Home - Volunteer Connect</title>
+  <link rel="stylesheet" href="/assets/css/main.css">
+  <link rel="stylesheet" href="/assets/css/header.css">
+  <link rel="stylesheet" href="/assets/css/dashboard.css">
+  <link rel="stylesheet" href="/assets/css/cards.css">
+  <link rel="stylesheet" href="/assets/css/forms.css">
+  <link rel="stylesheet" href="/assets/css/utilities.css">
+  <link rel="stylesheet" href="/assets/css/dark-mode.css">
+  <style>
+    /* Responsive container adjustments */
+    body {
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    .container {
+      flex: 1 0 auto;
+      width: 100%;
+    }
+
+    footer {
+      flex-shrink: 0;
+    }
+  </style>
+
+</head>
+
+<body>
+  <div class="container">
+    <header>
+      <div class="container">
+        <h1>Volunteer Connect</h1>
+        <nav>
+          <a href="index.html" class="nav-link" data-translate="home">Home</a>
+          <select id="language-toggle">
+            <!-- Options populated by translations.js-->
+            <option value="en" data-translate="loading">Loading...</option>
+          </select>
+          <div id="auth-links" style="display: none;">
+            <a href="#" class="nav-link" onclick="logout()" data-translate="logout">Logout</a>
+          </div>
+          <div id="guest-links">
+            <a href="login.html" class="nav-link" data-translate="login">Log In</a>
+            <a href="login.html?tab=signup" class="nav-link" data-translate="signup">Sign Up</a>
+          </div>
+          <div id="admin-links">
+            <a href="admin.html" class="nav-link" data-translate="admin">Admin</a>
+          </div>
+          <div class="dark-mode-toggle">
+            <button id="dark-mode-btn" onclick="toggleDarkMode()">🌙</button>
+          </div>
+        </nav>
+      </div>
+    </header>
+
+    <section class="hero">
+      <div class="hero-content">
+        <h2 data-translate="make_difference">Make a Difference Today</h2>
+        <p data-translate="connect_causes">Connect with local causes that match your skills and passions. Join a
+          community of changemakers.</p>
+      </div>
+    </section>
+    <footer>
+      <p>© 2025 Volunteer Connect. All rights reserved.</p>
+      <div class="footer-links">
+        <a href="#" class="footer-link" data-translate="privacy">Privacy Policy</a>
+        <a href="#" class="footer-link" data-translate="terms">Terms of Service</a>
+      </div>
+    </footer>
+  </div>
+
+  <script src="/assets/js/main.js"></script>
+  <script src="/assets/js/translations.js"></script>
+  <script src="/assets/js/search.js"></script>
+  <script src="/assets/js/tab-toggle.js"></script>
+</body>
+
+
+</html>

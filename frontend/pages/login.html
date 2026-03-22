@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login - Volunteer Connect</title>
+  <link rel="stylesheet" href="/assets/css/main.css">
+  <link rel="stylesheet" href="/assets/css/header.css">
+  <link rel="stylesheet" href="/assets/css/auth.css">
+  <link rel="stylesheet" href="/assets/css/forms.css">
+  <link rel="stylesheet" href="/assets/css/utilities.css">
+  <link rel="stylesheet" href="/assets/css/dark-mode.css">
+</head>
+<style>
+  /* Ensure full height layout */
+  html,
+  body {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+  }
+
+  .container {
+    flex: 1 0 auto;
+    width: 100%;
+  }
+
+  footer {
+    flex-shrink: 0;
+  }
+
+  .login-hero {
+    margin-top: 20px;
+  }
+</style>
+
+<body>
+  <div class="container">
+    <header>
+      <div class="container">
+        <h1>Volunteer Connect</h1>
+        <nav>
+          <a href="index.html" class="nav-link" data-translate="home">Home</a>
+          <select id="language-toggle">
+            <option value="en">English</option>
+            <option value="hi">Hindi</option>
+            <option value="te">Telugu</option>
+            <option value="es">Spanish</option>
+            <option value="ta">Tamil</option>
+            <option value="bn">Bengali</option>
+          </select>
+          <div class="dark-mode-toggle">
+            <button id="dark-mode-btn" onclick="toggleDarkMode()">🌙</button>
+          </div>
+        </nav>
+      </div>
+    </header>
+
+    <section class="login-hero">
+      <div class="login-container">
+        <h2 data-translate="login_title">Welcome Back</h2>
+        <p data-translate="login_subtitle">Sign in to your account</p>
+
+        <!-- Tab Navigation with Toggle Buttons -->
+        <div class="tab-nav" id="tab-nav">
+          <button class="tab-button active" data-tab="signin" data-translate="sign_in">Sign In</button>
+          <button class="tab-button" data-tab="signup" data-translate="signup">Sign Up</button>
+          <button class="tab-button" data-tab="forgot-password" data-translate="forgot_password_tab">Forgot
+            Password</button>
+          <button class="tab-button" data-tab="otp-login" data-translate="login_via_otp">Login via OTP</button>
+        </div>
+
+        <!-- Sign In Tab -->
+        <div id="signin" class="tab-content active">
+          <form id="signin-form" method="POST" action="/users/login">
+            <div class="input-group">
+              <input type="email" id="signin-email" name="email" placeholder="Email" data-translate-placeholder="email"
+                required>
+              <!-- <label for="signin-email">Email</label> -->
+            </div>
+            <div class="input-group">
+              <input type="password" id="signin-password" name="password" placeholder="Password"
+                data-translate-placeholder="password" required>
+              <!-- <label for="signin-password">Password</label> -->
+            </div>
+            <button type="submit" class="action-button" data-translate="sign_in">Sign In</button>
+          </form>
+        </div>
+
+        <!-- Sign Up Tab -->
+        <div id="signup" class="tab-content">
+          <form id="signup-form" action="/users/signup" method="POST">
+            <div class="input-group">
+              <input type="text" id="signup-name" name="name" placeholder="Full Name"
+                data-translate-placeholder="full_name" required>
+              <!-- <label for="signup-name">Full Name</label> -->
+            </div>
+            <div class="input-group">
+              <input type="email" id="signup-email" name="email" placeholder="Email" data-translate-placeholder="email"
+                required>
+              <!-- <label for="signup-email">Email</label> -->
+            </div>
+            <div class="input-group">
+              <input type="tel" id="signup-phone" name="phone" placeholder="Phone Number"
+                data-translate-placeholder="phone_number" required>
+              <!-- <label for="signup-phone">Phone Number</label> -->
+            </div>
+            <div class="input-group">
+              <input type="password" id="signup-password" name="password" placeholder="Password"
+                data-translate-placeholder="password" required>
+              <!-- <label for="signup-password">Password</label> -->
+            </div>
+            <div class="input-group">
+              <input type="password" id="signup-confirm" name="confirm_password" placeholder="Confirm Password"
+                data-translate-placeholder="confirm_password" required>
+              <!-- <label for="signup-confirm">Confirm Password</label> -->
+            </div>
+            <div class="checkbox-group">
+              <input type="checkbox" id="signup-terms" required>
+              <label for="signup-terms">I agree to <a href="#">Terms</a> and <a href="#">Privacy Policy</a></label>
+            </div>
+            <button type="submit" class="action-button" data-translate="signup">Sign Up</button>
+          </form>
+        </div>
+
+        <!-- Forgot Password Tab -->
+        <div id="forgot-password" class="tab-content">
+          <form id="forgot-password-form">
+            <div class="input-group">
+              <input type="email" id="forgot-email" placeholder="Enter Email" data-translate-placeholder="email"
+                required>
+              <!-- <label for="forgot-email">Email</label> -->
+            </div>
+            <button type="submit" class="action-button" onclick="sendOTP()" data-translate="send_reset_link">Send Reset
+              Link</button>
+          </form>
+          <p class="forgot-note" data-translate="forgot_note">We'll send a reset link to your email.</p>
+        </div>
+
+        <!-- OTP Login Tab -->
+        <div id="otp-login" class="tab-content">
+          <form id="otp-login-form">
+            <div class="input-group">
+              <input type="tel" id="otp-phone" placeholder="Phone Number" data-translate-placeholder="phone_number"
+                required>
+              <!-- <label for="otp-phone">Phone Number</label> -->
+            </div>
+            <button type="submit" class="action-button" data-translate="send_otp">Send OTP</button>
+          </form>
+          <div id="otp-input" style="display: none;">
+            <div class="input-group">
+              <input type="text" id="otp-code" placeholder="Enter 6-digit OTP"
+                data-translate-placeholder="enter_otp_placeholder" maxlength="6" required>
+              <!-- <label for="otp-code">OTP</label> -->
+            </div>
+            <button class="action-button" data-translate="verify_otp">Verify OTP</button>
+          </div>
+          <p class="otp-note" data-translate="otp_note">A 6-digit OTP will be sent to your Mobile Number.</p>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <p>© 2025 Volunteer Connect. All rights reserved.</p>
+      <div class="footer-links">
+        <a href="#" class="footer-link" data-translate="privacy">Privacy Policy</a>
+        <a href="#" class="footer-link" data-translate="terms">Terms of Service</a>
+      </div>
+    </footer>
+  </div>
+
+  <script src="/assets/js/main.js"></script>
+  <script src="/assets/js/auth.js"></script>
+  <script src="/assets/js/translations.js"></script>
+  <script src="/assets/js/dark-mode.js"></script>
+  <script src="/assets/js/language-toggle.js"></script>
+  <script src="/assets/js/tab-toggle.js"></script>
+
+</body>
+
+</html>

@@ -1,0 +1,213 @@
+/* Dark mode styles */
+body.dark-mode {
+  background: linear-gradient(135deg, #2d3748, #4a5568);
+  color: #e2e8f0;
+}
+
+body.dark-mode header {
+  background: rgba(31, 41, 55, 0.3);
+  color: #e2e8f0;
+}
+
+body.dark-mode header h1 {
+  color: #a0aec0;
+}
+
+body.dark-mode header .nav-link {
+  color: #e2e8f0;
+}
+
+body.dark-mode header .nav-link:hover {
+  color: #63b3ed;
+  background: rgba(99, 179, 237, 0.2);
+}
+
+body.dark-mode #language-toggle {
+  background: linear-gradient(90deg, #2b6cb0, #d69e2e);
+}
+
+body.dark-mode #language-toggle option {
+  background: linear-gradient(90deg, #34495e, #ffffff);
+  color: #1a202c;
+}
+
+body.dark-mode #language-toggle option:hover {
+  background: linear-gradient(90deg, #e74c3c, #3498db);
+  color: #fff;
+}
+
+body.dark-mode .role-select-group select {
+  background: linear-gradient(90deg, #2b6cb0, #d69e2e);
+}
+
+body.dark-mode .role-select-group option {
+  background: linear-gradient(90deg, #34495e, #ffffff);
+  color: #1a202c;
+}
+
+body.dark-mode .role-select-group option:hover {
+  background: linear-gradient(90deg, #e74c3c, #3498db);
+  color: #fff;
+}
+
+body.dark-mode .hero {
+  background: linear-gradient(135deg, #2d3748, #4a5568);
+}
+
+body.dark-mode .hero h2 {
+  color: #63b3ed;
+}
+
+body.dark-mode .hero p {
+  color: #a0aec0;
+}
+
+body.dark-mode .search-bar input,
+body.dark-mode .search-bar select {
+  background: rgba(31, 41, 55, 0.9);
+  color: #e2e8f0;
+}
+
+body.dark-mode .search-bar button {
+  background: linear-gradient(90deg, #2b6cb0, #d69e2e);
+}
+
+body.dark-mode .search-results .result-card {
+  background: rgba(31, 41, 55, 0.9);
+}
+
+body.dark-mode .features {
+  background: linear-gradient(135deg, #1a202c, #2d3748);
+}
+
+body.dark-mode .feature-card {
+  background: rgba(31, 41, 55, 0.2);
+  color: #63b3ed;
+}
+
+body.dark-mode .login-hero {
+  background: linear-gradient(135deg, #2d3748, #4a5568);
+}
+
+body.dark-mode .login-container {
+  background: rgba(31, 41, 55, 0.8);
+}
+
+body.dark-mode .input-group input {
+  background: rgba(31, 41, 55, 0.9);
+  color: #e2e8f0;
+}
+
+body.dark-mode .input-group label {
+  color: #a0aec0;
+}
+
+body.dark-mode .tab-button {
+  background: rgba(31, 41, 55, 0.5);
+}
+
+body.dark-mode .tab-button.active {
+  background: #2b6cb0;
+}
+
+body.dark-mode .role-select-group select {
+  background: linear-gradient(90deg, #2b6cb0, #d69e2e);
+}
+
+body.dark-mode .action-button {
+  background: linear-gradient(90deg, #2b6cb0, #d69e2e);
+}
+
+body.dark-mode .profile {
+  background: linear-gradient(135deg, #1a202c, #2d3748);
+}
+
+body.dark-mode .profile-card {
+  background: rgba(31, 41, 55, 0.9);
+}
+
+body.dark-mode .profile-card input,
+body.dark-mode .profile-card select {
+  background: rgba(31, 41, 55, 0.7);
+  color: #e2e8f0;
+}
+
+body.dark-mode .profile-card h3,
+body.dark-mode .profile-card p {
+  color: #e2e8f0;
+}
+
+body.dark-mode .badge {
+  background: #d69e2e;
+}
+
+body.dark-mode .dashboard {
+  background: linear-gradient(135deg, #1a202c, #2d3748);
+}
+
+body.dark-mode .dashboard-card {
+  background: rgba(31, 41, 55, 0.9);
+}
+
+body.dark-mode .dashboard-card input,
+body.dark-mode .dashboard-card textarea {
+  background: rgba(31, 41, 55, 0.7);
+  color: #e2e8f0;
+}
+
+body.dark-mode .dashboard-card h3,
+body.dark-mode .dashboard-card p {
+  color: #e2e8f0;
+}
+
+body.dark-mode .calendar {
+  background: linear-gradient(135deg, #1a202c, #2d3748);
+}
+
+body.dark-mode .event-card {
+  background: rgba(31, 41, 55, 0.9);
+}
+
+body.dark-mode .event-card h3,
+body.dark-mode .event-card p {
+  color: #e2e8f0;
+}
+
+body.dark-mode footer {
+  background: rgba(17, 24, 39, 0.9);
+}
+
+body.dark-mode .footer-links .footer-link:hover {
+  color: #63b3ed;
+}
+
+body.dark-mode .module-card,
+body.dark-mode .match-card,
+body.dark-mode .advanced-search-panel,
+body.dark-mode .impact-preview {
+  background: rgba(31, 41, 55, 0.9);
+}
+
+body.dark-mode .module-card h3,
+body.dark-mode .match-info h4 {
+  color: #63b3ed;
+}
+
+body.dark-mode #detect-location {
+  background: #4a5568;
+  color: #e2e8f0;
+}
+
+body.dark-mode #detect-location:hover {
+  background: #2d3748;
+}
+
+body.dark-mode .filter-option {
+  background: #4a5568;
+  color: #e2e8f0;
+}
+
+body.dark-mode .filter-option:hover, 
+body.dark-mode .filter-option.active {
+  background: #4299e1;
+}
